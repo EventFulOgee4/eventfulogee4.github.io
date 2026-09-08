@@ -1,56 +1,85 @@
-import Header from "./components/Header"
-import Intro from "./components/Intro"
-import About from "./components/About"
-import Skills from "./components/Skills"
-import Experience from "./components/Experience"
-import Education from "./components/Education"
-import Projects from "./components/Projects"
-import Contact from "./components/Contact"
-import Footer from "./components/Footer"
-import React from "react"
-import ParticlesComponent from "./components/particles"
+import { useEffect, useState } from 'react'
+
+const resume = `${import.meta.env.BASE_URL}Javad_Mammadaliyev_Resume.pdf`
+const github = 'https://github.com/EventFulOgee4'
+const links = [['Projects', 'projects'], ['Experience', 'experience'], ['About', 'about'], ['Skills', 'skills'], ['Contact', 'contact']]
+const projects = [
+  { name: 'Aither', type: 'AI / FULL-STACK', date: 'Oct 2025 — Present', description: 'Emotion-aware conversations, built with care.', detail: 'A full-stack AI therapy assistant with real-time responses, emotion detection, multi-session chat memory, and structured PostgreSQL storage.', tags: ['React', 'Django', 'PyTorch', 'PostgreSQL'], outcome: 'Presented at CUCAI', note: 'Canadian Undergraduate Conference on AI', repo: 'Aither', featured: true },
+  { name: 'EngMaster', type: 'GENERATIVE AI', date: 'Aug 2025', description: 'Turn technical skills into your next project.', detail: 'An AI-powered idea generator that uses Claude to create structured, step-by-step engineering project guides.', tags: ['React', 'Claude API', 'CSS'], outcome: '<2s', note: 'Project idea response time', repo: 'EngMaster' },
+  { name: 'Sonic Runner', type: 'GAME DEVELOPMENT', date: 'Feb 2024', description: 'Fast gameplay. Thoughtful engineering.', detail: 'An endless runner with collision detection, obstacle spawning, scoring, and scaling difficulty, built on a modular game architecture.', tags: ['JavaScript', 'Kaplay', 'Git'], outcome: '60 FPS', note: 'Smooth gameplay performance', repo: 'SonicRunner' },
+]
+const skills = [
+  ['01', 'Languages', ['Python', 'JavaScript', 'TypeScript', 'Java', 'C / C++', 'Assembly', 'HTML / CSS']],
+  ['02', 'Frameworks & libraries', ['React', 'Django', 'PyTorch', 'Scikit-Learn', 'Spring Boot', 'Node.js', 'NumPy', 'Kaplay', 'Tailwind CSS']],
+  ['03', 'Data & developer tools', ['PostgreSQL', 'MySQL', 'Git', 'Docker', 'JUnit', 'Vite', 'VS Code', 'Visual Studio', 'PyCharm', 'IntelliJ', 'Eclipse']],
+]
+function Arrow({ down = false }) { return <span aria-hidden="true">{down ? '↓' : '↗'}</span> }
+function SectionTitle({ number, label, title, children }) { return <div className="section-heading"><div><p className="eyebrow"><span>{number} /</span> {label}</p><h2>{title}</h2></div>{children}</div> }
 
 export default function App() {
-  const introSection      = React.useRef(null)
-  const aboutSection      = React.useRef(null)
-  const skillsSection     = React.useRef(null)
-  const experienceSection = React.useRef(null)
-  const educationSection  = React.useRef(null)
-  const projectsSection   = React.useRef(null)
-  const contactSection    = React.useRef(null)
-
-  // Single reusable scroll helper — replaces 7 state variables + 7 useEffects
-  function scrollTo(ref) {
-    ref.current?.scrollIntoView({ behavior: "smooth" })
-  }
-
-  return (
-    <>
-      <ParticlesComponent id="particles" />
-      <Header
-        scrollToIntro={      () => scrollTo(introSection)}
-        scrollToAbout={      () => scrollTo(aboutSection)}
-        scrollToSkills={     () => scrollTo(skillsSection)}
-        scrollToExperience={ () => scrollTo(experienceSection)}
-        scrollToEducation={  () => scrollTo(educationSection)}
-        scrollToProjects={   () => scrollTo(projectsSection)}
-        scrollToContact={    () => scrollTo(contactSection)}
-        // Pass refs so Header can track the active section on scroll
-        aboutSection={aboutSection}
-        skillsSection={skillsSection}
-        experienceSection={experienceSection}
-        educationSection={educationSection}
-        projectsSection={projectsSection}
-        contactSection={contactSection}
-      />
-      <Intro      introSection={introSection}           scrollToAbout={() => scrollTo(aboutSection)} />
-      <About      aboutSection={aboutSection} />
-      <Skills     skillsSection={skillsSection} />
-      <Experience experienceSection={experienceSection} />
-      <Education  educationSection={educationSection} />
-      <Projects   projectsSection={projectsSection} />
-      <Contact    contactSection={contactSection} />
-      <Footer />
-    </>
-  )
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (motion.matches || !('IntersectionObserver' in window)) return
+    const elements = document.querySelectorAll('.section-heading, .project-card, .experience-row, .education, .skill-row, .contact > h2')
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('reveal-in')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.12 })
+    elements.forEach(element => observer.observe(element))
+    return () => {
+      observer.disconnect()
+      elements.forEach(element => element.classList.remove('reveal-in'))
+    }
+  }, [])
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id) })
+    }, { rootMargin: '-15% 0px -55% 0px' })
+    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = event => { if (event.key === 'Escape') { setMenuOpen(false); document.getElementById('menu-toggle')?.focus() } }
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [menuOpen])
+  return <>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="site-header"><div className="header-inner">
+      <a className="wordmark" href="#home" aria-label="Javad Mammadaliyev, home" onClick={() => setMenuOpen(false)}>jm<span>.</span></a>
+      <button id="menu-toggle" className="menu-toggle" aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close −' : 'Menu +'}</button>
+      <nav id="navigation" aria-label="Main navigation" className={menuOpen ? 'navigation open' : 'navigation'}>{links.map(([label, id]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-resume" href={resume} download>Résumé <Arrow down /></a></nav>
+    </div></header>
+    <main id="main" className="container">
+      <section className="hero" id="home">
+        <div className="hero-top"><p className="eyebrow"><span className="status-dot" /> SOFTWARE DEVELOPMENT & APPLIED AI</p><span className="location">Calgary, AB · Canada</span></div>
+        <p className="hero-intro">Hi, I’m Javad Mammadaliyev.</p>
+        <h1>Curiosity in.<br /><span>Real-world impact.</span></h1>
+        <div className="hero-bottom"><p>I build intelligent applications and thoughtful web experiences. Computer Science at the University of Calgary, with a focus on AI and software engineering.</p><div className="hero-actions"><a className="button primary" href="#projects">Explore my work <Arrow down /></a><a className="text-link" href={resume} download>Download résumé <Arrow /></a></div></div>
+        <div className="hero-foot"><span>DEVELOPER. BUILDER. CONTINUOUS LEARNER.</span><a href="#projects">SCROLL TO EXPLORE <Arrow down /></a></div>
+      </section>
+      <section id="projects" className="section">
+        <SectionTitle number="01" label="SELECTED WORK" title="Ideas, put into practice."><a className="text-link" href={github} target="_blank" rel="noreferrer">All repositories <Arrow /></a></SectionTitle>
+        <div className="project-grid">{projects.map((project, index) => <article key={project.name} className={`project-card ${project.featured ? 'featured' : ''}`}>
+          <div className="project-top"><span className="eyebrow">{project.type}</span><span className="project-number">0{index + 1}</span></div>
+          <div className="project-body"><div><p className="project-date">{project.date}</p><h3>{project.name}</h3><p className="project-subtitle">{project.description}</p><p className="muted">{project.detail}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><div className="project-result"><strong>{project.outcome}</strong><span>{project.note}</span>{project.featured && <p>~30% improvement in response relevance in subjective testing.</p>}</div></div>
+          <a className="project-link" href={`${github}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source on GitHub`}>View source on GitHub <Arrow /></a>
+        </article>)}</div>
+      </section>
+      <section id="experience" className="section">
+        <SectionTitle number="02" label="EXPERIENCE & LEADERSHIP" title="Building beyond the classroom." />
+        <article className="experience-row"><div className="experience-meta"><span className="eyebrow">LEADERSHIP</span><p>Oct 2025 — Apr 2026</p><span>Calgary, AB</span></div><div><h3>Project Manager</h3><p className="organization">Artificial Intelligence Club · University of Calgary</p><ul><li>Led a team of 4–5 students developing AI applications and research projects.</li><li>Managed timelines and task delegation, delivering 100% of projects on time.</li><li>Presented and showcased Aither at the Canadian Undergraduate Conference on AI.</li></ul></div></article>
+        <article className="experience-row"><div className="experience-meta"><span className="eyebrow">ENGINEERING</span><p>Jun 2022 — Sep 2022</p><span>Baku, Azerbaijan</span></div><div><h3>Software Developer Intern</h3><p className="organization">Kapital Bank</p><ul><li>Developed and maintained internal banking tools used by 100+ employees.</li><li>Built a responsive portfolio website with a load time under 2 seconds.</li><li>Implemented automated testing, reducing bugs by approximately 20%.</li></ul></div></article>
+      </section>
+      <section id="about" className="section about-grid"><div><SectionTitle number="03" label="A LITTLE ABOUT ME" title="Driven by the how. And the why." /><p className="about-copy">I’m a Computer Science student who enjoys turning complex problems into useful software. My work spans full-stack development, machine learning, and interactive experiences.</p><p className="muted">From banking tools to emotion-aware AI, I’m interested in the space where solid engineering meets a real human need. I also enjoy bringing people together to build, share ideas, and learn along the way.</p></div><aside className="education" id="education"><p className="eyebrow">EDUCATION</p><span className="education-mark" aria-hidden="true">UCalgary<span>↗</span></span><h3>University of Calgary</h3><p>Bachelor of Science<br />Computer Science</p><div className="education-bottom"><span>Sep 2024 — May 2028</span><span>Calgary, AB</span></div></aside></section>
+      <section id="skills" className="section"><SectionTitle number="04" label="TOOLKIT" title="The tools behind the work." /><div className="skills-list">{skills.map(([number, title, items]) => <div className="skill-row" key={title}><div><span className="skill-number">{number}</span><h3>{title}</h3></div><div className="tags">{items.map(item => <span key={item}>{item}</span>)}</div></div>)}</div></section>
+      <section id="contact" className="section contact"><p className="eyebrow">05 / GET IN TOUCH</p><h2>Good things start<br />with a conversation<span>.</span></h2><div className="contact-bottom"><a className="email-link" href="mailto:cavadmamedaliev@gmail.com">cavadmamedaliev@gmail.com <Arrow /></a><div className="social-links"><a href="https://www.linkedin.com/in/javad-mammadaliyev-a00700334/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a><a href={github} target="_blank" rel="noreferrer">GitHub <Arrow /></a></div></div></section>
+    </main><footer className="site-footer container"><span>© {new Date().getFullYear()} Javad Mammadaliyev</span><span>Built with curiosity. In Calgary.</span><a href="#home">Back to top ↑</a></footer>
+  </>
 }
