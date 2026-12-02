@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { OrbitArt, ProjectArt } from './components/PortfolioArt'
 
 const resume = `${import.meta.env.BASE_URL}Javad_Mammadaliyev_Resume.pdf`
 const github = 'https://github.com/EventFulOgee4'
@@ -58,8 +59,8 @@ export default function App() {
     </div></header>
     <main id="main" className="container">
       <section className="hero" id="home">
-        <div className="hero-top"><p className="eyebrow"><span className="status-dot" /> SOFTWARE DEVELOPMENT & APPLIED AI</p><span className="location">Calgary, AB · Canada</span></div>
-        <p className="hero-intro">Hi, I’m Javad Mammadaliyev.</p>
+        <div className="hero-top"><p className="eyebrow">SOFTWARE DEVELOPMENT & APPLIED AI</p><span className="location">Calgary, AB · Canada</span></div>
+        <OrbitArt /><p className="hero-intro">Hi, I’m Javad Mammadaliyev.</p>
         <h1>Curiosity in.<br /><span>Real-world impact.</span></h1>
         <div className="hero-bottom"><p>I build full-stack applications and AI systems with React, TypeScript, Django, and PyTorch. Computer Science at the University of Calgary, graduating in May 2028.</p><div className="hero-actions"><a className="button primary" href="#projects">Explore my work <Arrow down /></a><a className="text-link" href={resume} download>Download résumé <Arrow /></a></div></div>
         <div className="hero-foot"><span>DEVELOPER. BUILDER. CONTINUOUS LEARNER.</span><a href="#projects">SCROLL TO EXPLORE <Arrow down /></a></div>
@@ -68,7 +69,7 @@ export default function App() {
         <SectionTitle number="01" label="SELECTED WORK" title="Ideas, put into practice."><a className="text-link" href={github} target="_blank" rel="noreferrer">All repositories <Arrow /></a></SectionTitle>
         <div className="project-grid">{projects.map((project, index) => <article key={project.name} className={`project-card ${project.featured ? 'featured' : ''}`}>
           <div className="project-top"><span className="eyebrow">{project.type}</span><span className="project-number">0{index + 1}</span></div>
-          <div className="project-body"><div><p className="project-date">{project.date}</p><h3>{project.name}</h3><p className="project-subtitle">{project.description}</p><p className="muted">{project.detail}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><div className="project-result"><strong>{project.outcome}</strong><span>{project.note}</span>{project.featured && <p>~30% improvement in response relevance in subjective testing.</p>}</div></div>
+          <ProjectArt name={project.name} /><div className="project-body"><div><p className="project-date">{project.date}</p><h3>{project.name}</h3><p className="project-subtitle">{project.description}</p><p className="muted">{project.detail}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><div className="project-result"><strong>{project.outcome}</strong><span>{project.note}</span>{project.featured && <p>~30% improvement in response relevance in subjective testing.</p>}</div></div>
           {project.repo && <a className="project-link" href={`${github}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source on GitHub`}>View source on GitHub <Arrow /></a>}
         </article>)}</div>
       </section>
