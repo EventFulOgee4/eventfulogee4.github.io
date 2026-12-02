@@ -5,6 +5,7 @@ section.experience-section {
 }
 
 .experience-card {
+    margin-bottom: 24px;
     max-width: 780px;
     border: 1px solid rgba(0, 255, 255, 0.2);
     border-radius: 12px;
@@ -19,6 +20,7 @@ section.experience-section {
 }
 
 .experience-header {
+    flex-wrap: wrap;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -70,3 +72,6 @@ section.experience-section {
 .experience-bullets > li::marker {
     color: #33cccc;
 }
+
+.experience-group-title { margin: 32px 0 20px; font-size: 1.25rem; color: #33cccc; }
+.experience-location { margin: 10px 0 0; font: 0.875rem Arial, sans-serif; color: #b8c9d2; }
