@@ -80,3 +80,6 @@
 .project-container:hover .project-github-hint {
     color: rgba(200, 200, 200, 0.9);
 }
+.project-date { margin: 0; color: #33cccc; font: 0.875rem Arial, sans-serif; }
+article.project-link .project-container { cursor: default; }
+.project-tag, .project-github-hint { font-size: 0.875rem; }
