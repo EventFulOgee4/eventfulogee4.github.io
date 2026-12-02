@@ -10,8 +10,8 @@ const projects = [
 ]
 const skills = [
   ['01', 'Languages', ['Python', 'JavaScript', 'TypeScript', 'Java', 'C / C++', 'Assembly', 'HTML / CSS']],
-  ['02', 'Frameworks & libraries', ['React', 'Django', 'PyTorch', 'Scikit-Learn', 'Spring Boot', 'Node.js', 'NumPy', 'Kaplay', 'Tailwind CSS']],
-  ['03', 'Data & developer tools', ['PostgreSQL', 'MySQL', 'Git', 'Docker', 'JUnit', 'Vite', 'VS Code', 'Visual Studio', 'PyCharm', 'IntelliJ', 'Eclipse']],
+  ['02', 'Frameworks & libraries', ['React', 'Django', 'PyTorch', 'Scikit-Learn', 'Spring Boot', 'Node.js', 'NumPy', 'TensorFlow', 'Tailwind CSS']],
+  ['03', 'Data & developer tools', ['PostgreSQL', 'MySQL', 'Git', 'Docker', 'JUnit', 'Vite', 'VS Code', 'Visual Studio', 'PyCharm', 'IntelliJ', 'Eclipse', 'Excel']],
 ]
 function Arrow({ down = false }) { return <span aria-hidden="true">{down ? '↓' : '↗'}</span> }
 function SectionTitle({ number, label, title, children }) { return <div className="section-heading"><div><p className="eyebrow"><span>{number} /</span> {label}</p><h2>{title}</h2></div>{children}</div> }
