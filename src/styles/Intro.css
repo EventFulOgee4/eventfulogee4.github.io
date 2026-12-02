@@ -32,9 +32,13 @@ section.intro-section {
 /* ── CTA button ── */
 .intro-cta {
     margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
 .cta-button {
+    text-decoration: none;
     background: transparent;
     border: 1.5px solid #33cccc;
     color: #33cccc;

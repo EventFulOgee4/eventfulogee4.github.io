@@ -8,12 +8,15 @@ export default function Intro(props) {
                     <h1>Javad Mammadaliyev</h1>
                 </div>
                 <div className="info-container">
-                    <h2>Coding with purpose and passion.</h2>
+                    <h2>Computer Science student · Full-stack development & AI</h2>
                 </div>
                 <div className="intro-cta">
                     <button className="cta-button" onClick={props.scrollToAbout}>
-                        Explore my work ↓
+                        Explore my work
                     </button>
+                    <a className="cta-button" href={`${import.meta.env.BASE_URL}Javad_Mammadaliyev_Resume.pdf`} target="_blank" rel="noopener noreferrer">
+                        View resume
+                    </a>
                 </div>
             </div>
         </section>
