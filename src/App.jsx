@@ -5,8 +5,8 @@ const github = 'https://github.com/EventFulOgee4'
 const links = [['Projects', 'projects'], ['Experience', 'experience'], ['About', 'about'], ['Skills', 'skills'], ['Contact', 'contact']]
 const projects = [
   { name: 'Aither', type: 'AI / FULL-STACK', date: 'Oct 2025 — Present', description: 'Emotion-aware conversations, built with care.', detail: 'A full-stack AI therapy assistant with real-time responses, emotion detection, multi-session chat memory, and structured PostgreSQL storage.', tags: ['React', 'Django', 'PyTorch', 'PostgreSQL'], outcome: 'Presented at CUCAI', note: 'Canadian Undergraduate Conference on AI', repo: 'Aither', featured: true },
-  { name: 'EngMaster', type: 'GENERATIVE AI', date: 'Aug 2025', description: 'Turn technical skills into your next project.', detail: 'An AI-powered idea generator that uses Claude to create structured, step-by-step engineering project guides.', tags: ['React', 'Claude API', 'CSS'], outcome: '<2s', note: 'Project idea response time', repo: 'EngMaster' },
-  { name: 'Sonic Runner', type: 'GAME DEVELOPMENT', date: 'Feb 2024', description: 'Fast gameplay. Thoughtful engineering.', detail: 'An endless runner with collision detection, obstacle spawning, scoring, and scaling difficulty, built on a modular game architecture.', tags: ['JavaScript', 'Kaplay', 'Git'], outcome: '60 FPS', note: 'Smooth gameplay performance', repo: 'SonicRunner' },
+  { name: 'EngMaster', type: 'GENERATIVE AI', date: 'Aug 2025', description: 'Turn technical skills into your next project.', detail: 'An AI-powered idea generator that uses Claude to create structured, step-by-step engineering project guides.', tags: ['React', 'Anthropic API', 'Git', 'CSS'], outcome: '<2s', note: 'Project idea response time', repo: 'EngMaster' },
+  { name: 'UniFind', type: 'AI / FULL-STACK', date: 'Aug 2026 — Present', description: 'Find the university that fits your future.', detail: 'Developing an AI-powered platform that matches universities and programs to students’ academic backgrounds, preferences, and career goals. A responsive React and TypeScript frontend and Django REST API centralize admissions, deadlines, and scholarship information.', tags: ['React', 'TypeScript', 'Django', 'Anthropic API', 'PostgreSQL', 'Tailwind CSS'], outcome: 'In development', note: 'University and program discovery' },
 ]
 const skills = [
   ['01', 'Languages', ['Python', 'JavaScript', 'TypeScript', 'Java', 'C / C++', 'Assembly', 'HTML / CSS']],
@@ -69,7 +69,7 @@ export default function App() {
         <div className="project-grid">{projects.map((project, index) => <article key={project.name} className={`project-card ${project.featured ? 'featured' : ''}`}>
           <div className="project-top"><span className="eyebrow">{project.type}</span><span className="project-number">0{index + 1}</span></div>
           <div className="project-body"><div><p className="project-date">{project.date}</p><h3>{project.name}</h3><p className="project-subtitle">{project.description}</p><p className="muted">{project.detail}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><div className="project-result"><strong>{project.outcome}</strong><span>{project.note}</span>{project.featured && <p>~30% improvement in response relevance in subjective testing.</p>}</div></div>
-          <a className="project-link" href={`${github}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source on GitHub`}>View source on GitHub <Arrow /></a>
+          {project.repo && <a className="project-link" href={`${github}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source on GitHub`}>View source on GitHub <Arrow /></a>}
         </article>)}</div>
       </section>
       <section id="experience" className="section">
